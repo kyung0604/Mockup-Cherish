@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ivory: #FFFDF8;
+    --cream: #FAF3E3;
+    --cream-deep: #F3E6CE;
+    --maroon: #9B1B26;
+    --maroon-dark: #7A121C;
+    --maroon-soft: #FDF0F1;
+    --yellow: #FDE992;
+    --yellow-bright: #FCE166;
+    --espresso: #2D1B19;
+    --slate: #6D5A57;
+  }
+  body {
+    width: 1440px;
+    height: 900px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--ivory);
+    color: var(--espresso);
+    -webkit-font-smoothing: antialiased;
+  }
+  .script-logo {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .maroon-grid {
+    background-color: var(--maroon);
+    background-image:
+      linear-gradient(rgba(255, 253, 248, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 253, 248, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .scallop-bottom {
+    position: relative;
+  }
+  .scallop-bottom::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -14px;
+    height: 15px;
+    background-image: radial-gradient(circle at 18px 0px, var(--ivory) 15px, transparent 15.5px);
+    background-size: 36px 15px;
+    background-repeat: repeat-x;
+    z-index: 5;
+  }
+  .m3-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+  }
+  .m3-card {
+    background: var(--cream);
+    border-radius: 24px;
+    border: 1px solid rgba(155, 27, 38, 0.08);
+    box-shadow: 0 6px 24px rgba(45, 27, 25, 0.06);
+  }
+  .sticker-yellow {
+    background: var(--yellow);
+    color: var(--espresso);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(45, 27, 25, 0.12);
+    border: 2px solid #FFFDF8;
+  }
+  .ribbon-bow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--maroon);
+  }
+</style></head><body>
+  <div style="height:100%;display:flex;">
+    
+  <aside class="maroon-grid" style="width:220px;height:100%;padding:24px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#FFFDF8;flex-shrink:0;">
+    <div>
+      <div style="background:var(--ivory);color:var(--maroon);padding:14px 16px;border-radius:18px;text-align:center;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,0.18);">
+        <div class="script-logo" style="font-size:24px;line-height:1;">cherish 21</div>
+        <div style="font-size:10px;letter-spacing:2.5px;font-weight:700;margin-top:2px;">BAKERY • STAFF</div>
+      </div>
+      <div style="display:flex;justify-content:center;margin-bottom:22px;">
+        <span class="sticker-yellow" style="font-size:11px;padding:4px 12px;">🔒 INTERNAL PORTAL</span>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:8px;">
+        
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;font-weight:600;font-size:14px;color:rgba(255,253,248,0.88);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 22q-.825 0-1.412-.587T2 20v-3q0-.425.288-.712T3 16h18q.425 0 .713.288T22 17v3q0 .825-.587 1.413T20 22zm1-7l1.35-5.4q.125-.5.538-.8T7.8 8.5h8.4q.5 0 .913.3t.537.8L19 15zm5-8V3q0-.425.288-.712T11 2h6q.425 0 .713.288T18 3v4q0 .425-.288.713T17 8h-6q-.425 0-.712-.288T10 7m2-1h4V4h-4zm-3 6h2v-1.5H9zm4 0h2v-1.5h-2zm-4 2.5h2V13H9zm4 0h2V13h-2z"/></svg> <span>Kasir POS</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;font-weight:600;font-size:14px;color:rgba(255,253,248,0.88);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.2 18q-.85 0-1.45-.587T2.05 16l-.9-4.5q-.15-.725.263-1.362T2.55 9.3l3.1-.775L7 15.5V18zm4.8 0v-2.7l-1.375-7q-.1-.525.2-.962T8.65 6.8l3.35-.675l3.35.675q.525.1.825.538t.2.962l-1.375 7V18zm8 0v-2.5l1.35-6.975l3.1.775q.725.2 1.138.838t.262 1.362l-.9 4.5q-.15.825-.75 1.413T19.8 18z"/></svg> <span>Antrian Dapur</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;font-weight:600;font-size:14px;background:var(--yellow);color:var(--espresso);box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm3-4q.425 0 .713-.288T9 16v-5q0-.425-.288-.712T8 10t-.712.288T7 11v5q0 .425.288.713T8 17m4 0q.425 0 .713-.288T13 16V8q0-.425-.288-.712T12 7t-.712.288T11 8v8q0 .425.288.713T12 17m4 0q.425 0 .713-.288T17 16v-2q0-.425-.288-.712T16 13t-.712.288T15 14v2q0 .425.288.713T16 17"/></svg> <span>Keuangan</span>
+          </div>
+        
+      </nav>
+    </div>
+    <div style="background:rgba(255,253,248,0.12);border:1px solid rgba(255,253,248,0.25);padding:12px 14px;border-radius:16px;font-size:12px;">
+      <div style="font-weight:700;color:var(--yellow);">Cabang Surabaya Timur</div>
+      <div style="opacity:0.85;margin-top:2px;">Printer Thermal: Siap ✓</div>
+    </div>
+  </aside>
+    <main style="flex:1;padding:24px 28px;display:flex;flex-direction:column;gap:18px;background:var(--ivory);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h1 style="font-size:24px;font-weight:800;">Laporan Pemasukan &amp; Pengeluaran</h1>
+          <div style="font-size:13px;color:var(--slate);">Rekap otomatis dari Order Online, Kasir Offline, dan Belanja Bahan</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span class="sticker-yellow">📅 November 2026</span>
+          <div class="m3-pill" style="background:var(--maroon);color:var(--ivory);padding:9px 18px;font-size:13px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 16l-5-5l1.4-1.45l2.6 2.6V4h2v8.15l2.6-2.6L17 11zm-6 4q-.825 0-1.412-.587T4 18v-3h2v3h12v-3h2v3q0 .825-.587 1.413T18 20z"/></svg> Export Excel / PDF</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div class="m3-card" style="padding:18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--slate);">Total Pemasukan</div>
+          <div style="font-size:24px;font-weight:800;color:var(--maroon);margin:6px 0;">Rp 48.750.000</div>
+          <div style="font-size:11px;color:var(--slate);">Online 62% • Kasir Offline 38%</div>
+        </div>
+        <div class="m3-card" style="padding:18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--slate);">Total Pengeluaran</div>
+          <div style="font-size:24px;font-weight:800;color:var(--espresso);margin:6px 0;">Rp 19.200.000</div>
+          <div style="font-size:11px;color:var(--slate);">Bahan Baku, Box &amp; Operasional</div>
+        </div>
+        <div style="background:var(--yellow);border-radius:24px;padding:18px;box-shadow:0 6px 20px rgba(45,27,25,0.08);">
+          <div style="font-size:12px;font-weight:700;color:var(--espresso);">Laba Bersih (Profit)</div>
+          <div style="font-size:24px;font-weight:800;color:var(--maroon);margin:6px 0;">Rp 29.550.000</div>
+          <div style="font-size:11px;font-weight:700;">Margin +60.6% ↑</div>
+        </div>
+        <div class="m3-card" style="padding:18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--slate);">Total Pesanan</div>
+          <div style="font-size:24px;font-weight:800;color:var(--espresso);margin:6px 0;">412 Order</div>
+          <div style="font-size:11px;color:var(--slate);">255 Online • 157 Kasir Toko</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:18px;">
+        <div class="m3-card" style="padding:18px;">
+          <div style="font-weight:800;font-size:15px;margin-bottom:12px;">Pemasukan vs Pengeluaran Harian</div>
+          <svg width="100%" height="150" viewBox="0 0 600 150">
+            
+              <rect x="25" y="20" width="24" height="110" rx="6" fill="#9B1B26"/>
+              <rect x="53" y="88" width="24" height="42" rx="6" fill="#FDE992"/>
+              <text x="51" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Sen</text>
+            
+              <rect x="107" y="35" width="24" height="95" rx="6" fill="#9B1B26"/>
+              <rect x="135" y="92" width="24" height="38" rx="6" fill="#FDE992"/>
+              <text x="133" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Sel</text>
+            
+              <rect x="189" y="5" width="24" height="125" rx="6" fill="#9B1B26"/>
+              <rect x="217" y="80" width="24" height="50" rx="6" fill="#FDE992"/>
+              <text x="215" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Rab</text>
+            
+              <rect x="271" y="15" width="24" height="115" rx="6" fill="#9B1B26"/>
+              <rect x="299" y="90" width="24" height="40" rx="6" fill="#FDE992"/>
+              <text x="297" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Kam</text>
+            
+              <rect x="353" y="-8" width="24" height="138" rx="6" fill="#9B1B26"/>
+              <rect x="381" y="75" width="24" height="55" rx="6" fill="#FDE992"/>
+              <text x="379" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Jum</text>
+            
+              <rect x="435" y="-15" width="24" height="145" rx="6" fill="#9B1B26"/>
+              <rect x="463" y="70" width="24" height="60" rx="6" fill="#FDE992"/>
+              <text x="461" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Sab</text>
+            
+              <rect x="517" y="-2" width="24" height="132" rx="6" fill="#9B1B26"/>
+              <rect x="545" y="82" width="24" height="48" rx="6" fill="#FDE992"/>
+              <text x="543" y="146" text-anchor="middle" font-size="11" fill="#6D5A57" font-weight="600">Min</text>
+            
+          </svg>
+        </div>
+
+        <div class="m3-card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:800;font-size:15px;">Rincian Pengeluaran</span>
+            <span class="m3-pill" style="background:var(--maroon);color:var(--ivory);padding:5px 12px;font-size:11px;">+ Catat</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;margin:10px 0;">
+            <div style="display:flex;justify-content:space-between;"><span>🧈 Mentega, Tepung &amp; Telur</span><strong>48%</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>🎁 Box Maroon &amp; Pita Cherish</span><strong>24%</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>⚡ Listrik Oven &amp; Gas</span><strong>16%</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>📦 Lainnya &amp; Stiker</span><strong>12%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m3-card" style="padding:16px 20px;flex:1;">
+        <div style="font-weight:800;font-size:15px;margin-bottom:10px;">Riwayat Transaksi Terbaru</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <tr style="text-align:left;color:var(--slate);border-bottom:1px solid rgba(0,0,0,0.08);">
+            <th style="padding:6px 0;">Tanggal</th><th>Keterangan</th><th>Kategori</th><th style="text-align:right;">Nominal</th>
+          </tr>
+          <tr>
+            <td style="padding:8px 0;">24 Nov 2026</td><td>Penjualan Kasir #CH-2046 (Kak Shania)</td><td><span class="sticker-yellow" style="font-size:11px;padding:2px 8px;">Pemasukan</span></td><td style="text-align:right;font-weight:700;color:#2E7D32;">+ Rp 195.000</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 0;">24 Nov 2026</td><td>Restock Butter Wisjman &amp; Coklat Meses</td><td><span style="background:var(--maroon-soft);color:var(--maroon);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;">Pengeluaran</span></td><td style="text-align:right;font-weight:700;color:var(--maroon);">- Rp 1.450.000</td>
+          </tr>
+        </table>
+      </div>
+    </main>
+  </div>
+</body></html>

@@ -11,6 +11,7 @@ type CartContextValue = {
   addItem: (productId: number, quantity?: number) => void
   setQuantity: (productId: number, quantity: number) => void
   removeItem: (productId: number) => void
+  clearCart: () => void
   clearNotice: () => void
 }
 
@@ -44,6 +45,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     },
     setQuantity: (productId, quantity) => setLines((current) => quantity < 1 ? current.filter((line) => line.productId !== productId) : current.map((line) => line.productId === productId ? { ...line, quantity } : line)),
     removeItem: (productId) => setLines((current) => current.filter((line) => line.productId !== productId)),
+    clearCart: () => setLines([]),
     clearNotice: () => setNotice(''),
   }), [lines, notice])
 

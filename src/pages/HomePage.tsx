@@ -1,57 +1,94 @@
-import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import heroImage from '../assets/cherish-hero.png'
+import { CherishBoxHero } from '../components/CherishArtwork'
 import { MaterialIcon } from '../components/MaterialIcon'
-import { ProductCard, ProductImage, SectionHeading } from '../components/Storefront'
-import { useCart } from '../context/CartContext'
-import { formatRupiah, products } from '../data/products'
-
-const slides = [
-  { accent: 'Freshly baked with love', title: <>Taste The<br />Difference</>, copy: 'Roti, pastry, dan cake artisan untuk setiap momen istimewa.', product: products[6], image: 'hero' },
-  { accent: 'A little celebration', title: <>Sweet Moments,<br />Made Cherished</>, copy: 'Strawberry shortcake lembut untuk ulang tahun, hadiah, dan hari yang layak dirayakan.', product: products[3], image: 'product' },
-  { accent: 'Slow crafted, always fresh', title: <>Artisan Bread<br />Every Morning</>, copy: 'Dibuat dalam batch kecil, dipanggang setiap pagi, dan hadir hangat untuk Anda.', product: products[0], image: 'hero' },
-]
+import { ProductCard, SectionHeading } from '../components/Storefront'
+import { products } from '../data/products'
 
 export function HomePage() {
-  const { addItem } = useCart()
-  const [slide, setSlide] = useState(0)
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setSlide((current) => (current + 1) % slides.length), 6000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  const current = slides[slide]
-  const move = (direction: number) => setSlide((slide + direction + slides.length) % slides.length)
+  const featured = products.slice(0, 4)
 
   return (
-    <>
-      <section className="hero-section" aria-roledescription="carousel" aria-label="Promo Cherish Bakery">
-        <div className="hero-copy" key={slide}>
-          <span className="script-accent">{current.accent}</span>
-          <h1>{current.title}</h1>
-          <p>{current.copy}</p>
-          <div className="hero-actions"><Link className="button primary" to="/menu">Pesan Sekarang</Link><Link className="button secondary" to="/menu">Lihat Menu</Link></div>
-          <div className="mini-products">
-            <button onClick={() => addItem(1)} aria-label="Tambah Classic Croissant"><ProductImage product={products[0]} /><span>+</span></button>
-            <button onClick={() => addItem(4)} aria-label="Tambah Strawberry Shortcake"><ProductImage product={products[3]} /><span>+</span></button>
+    <div>
+      {/* Hero Section with Cherish 21 Maroon Grid */}
+      <section className="cherish-maroon-grid text-[var(--ivory)] py-12 sm:py-16 px-4 sm:px-8">
+        <div className="max-w-[1220px] mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <span className="cherish-sticker mb-5">
+              ✨ Rasa Klasik dari Oven • Surabaya Timur
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.08] tracking-tight mb-4">
+              Roti Sisir Lembut &amp;<br />Marble Cake Hangat
+            </h1>
+            <p className="text-base sm:text-lg text-[var(--ivory)]/90 max-w-xl leading-relaxed mb-7">
+              Dipanggang fresh setiap pagi dengan mentega pilihan. Dikemas cantik dalam box pita Cherish 21 untuk dinikmati sendiri maupun hadiah spesial.
+            </p>
+            <div className="flex flex-wrap gap-3.5">
+              <Link
+                to="/menu"
+                className="m3-pill bg-[var(--yellow)] text-[var(--espresso)] px-7 py-3.5 text-base shadow-md hover:bg-[var(--yellow-bright)]"
+              >
+                <MaterialIcon name="shopping_bag" />
+                Pesan Sekarang
+              </Link>
+              <Link
+                to="/promo"
+                className="m3-pill bg-transparent text-[var(--ivory)] border-2 border-[var(--ivory)]/75 px-6 py-3 text-base hover:bg-white/10"
+              >
+                Lihat Box Hampers
+                <MaterialIcon name="arrow_forward" />
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="flex justify-center">
+            <CherishBoxHero />
           </div>
-        </div>
-        <div className="hero-visual">
-          {current.image === 'hero' ? <img src={heroImage} alt="Rangkaian roti artisan Cherish Bakery" /> : <ProductImage product={current.product} className="hero-product-image" />}
-          <div className="floating-card"><strong>{current.product.name}</strong><span>★ {current.product.rating} (320)</span><b>{formatRupiah(current.product.price)}</b></div>
-          <button className="carousel-arrow previous" onClick={() => move(-1)} aria-label="Slide sebelumnya"><MaterialIcon name="arrow_back_ios_new" /></button>
-          <button className="carousel-arrow next" onClick={() => move(1)} aria-label="Slide berikutnya"><MaterialIcon name="arrow_forward_ios" /></button>
-          <div className="carousel-dots">{slides.map((_, index) => <button key={index} className={index === slide ? 'active' : ''} onClick={() => setSlide(index)} aria-label={`Tampilkan slide ${index + 1}`} />)}</div>
         </div>
       </section>
 
-      <section id="about" className="editorial-section page-shell"><div className="editorial-photo"><div className="atlas-feature" /></div><div><span className="script-accent">Every bite, a little joy</span><h2>Enjoy the<br /><em>Pure Bite</em></h2><p>Nikmati kelezatan roti dan pastry dengan bahan pilihan, dipanggang segar setiap hari di dapur Cherish Bakery.</p><Link className="button secondary" to="/menu">Selengkapnya <MaterialIcon name="arrow_forward" /></Link></div></section>
-      <section className="benefits page-shell"><SectionHeading title="Why Cherish?" /><div className="benefit-grid"><article><MaterialIcon name="eco" /><h3>Fresh Every Day</h3><p>Dipanggang setiap hari untuk kualitas dan rasa terbaik.</p></article><article><MaterialIcon name="verified" /><h3>Bahan Berkualitas</h3><p>Menggunakan bahan pilihan yang aman dan premium.</p></article><article><MaterialIcon name="calendar_month" /><h3>Pesan Terjadwal</h3><p>Atur waktu pengambilan atau pengiriman sesuai kebutuhan.</p></article></div></section>
-      <section className="best-sellers page-shell"><SectionHeading eyebrow="Our favorites" title="Enjoy the Best Deal" copy="Pilihan favorit dari Cherish Bakery, dibuat dengan resep andalan dan bahan terbaik." action="Lihat semua" /><div className="product-grid home-grid">{products.slice(0, 6).map((product) => <ProductCard key={product.id} product={product} />)}</div></section>
-      <section className="testimonials page-shell"><SectionHeading eyebrow="Sweet words" title="Cerita dari Pelanggan" /><div className="testimonial-grid"><blockquote>“Rotinya selalu fresh dan wangi, jadi langganan di sini!”<cite>— Naya, Surabaya</cite></blockquote><blockquote className="featured">“Rasa, kualitas, dan pelayanannya selalu memuaskan. Cocok untuk hampers maupun acara keluarga.”<cite>— Sarah M., Pelanggan Setia</cite></blockquote><blockquote>“Pilihan variannya lengkap, semuanya enak!”<cite>— Dinda, Sidoarjo</cite></blockquote></div></section>
-      <section id="promo" className="newsletter page-shell"><div><span className="script-accent">A little treat for you</span><h2>Dapatkan Promo Spesial</h2><p>Berlangganan newsletter Cherish Bakery untuk info menu terbaru, promo eksklusif, dan inspirasi hidangan.</p></div><form onSubmit={(event) => event.preventDefault()}><MaterialIcon name="mail" /><input aria-label="Email" type="email" placeholder="Masukkan email Anda" required /><button>Berlangganan</button></form></section>
-      <section className="service-strip page-shell"><div><MaterialIcon name="local_shipping" /><span><b>Pengiriman Aman</b><small>Dikemas dengan hati-hati</small></span></div><div><MaterialIcon name="eco" /><span><b>Bahan Berkualitas</b><small>Pilihan bahan terbaik</small></span></div><div><MaterialIcon name="calendar_month" /><span><b>Pesan Terjadwal</b><small>Atur waktu pengambilan</small></span></div></section>
-    </>
+      {/* Signature Menu Section */}
+      <section className="max-w-[1220px] mx-auto px-4 sm:px-8 py-12">
+        <SectionHeading
+          eyebrow="SPESIALIS KAMI"
+          title="Favorit Pelanggan Hari Ini"
+          action={
+            <Link to="/menu" className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--maroon)] hover:underline">
+              Lihat Semua Menu <MaterialIcon name="arrow_forward" />
+            </Link>
+          }
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {featured.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Why Cherish 21 */}
+      <section className="max-w-[1220px] mx-auto px-4 sm:px-8 pb-6">
+        <div className="grid md:grid-cols-3 gap-5">
+          {[
+            { icon: 'bakery_dining', title: 'Fresh Dari Oven', desc: 'Batch panggang pagi & siang di Surabaya Timur agar selalu lembut.' },
+            { icon: 'redeem', title: 'Box Pita Ikonik', desc: 'Cocok untuk oleh-oleh, arisan, ulang tahun, hingga hampers musiman.' },
+            { icon: 'schedule', title: 'Ambil atau Kirim Instan', desc: 'Pesan online dan pantau langsung proses baking hingga packing.' },
+          ].map((item) => (
+            <div key={item.title} className="m3-card p-6 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-[var(--yellow)] text-[var(--maroon)] flex items-center justify-center shrink-0">
+                <MaterialIcon name={item.icon} filled />
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-[var(--espresso)]">{item.title}</h3>
+                <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }

@@ -1,81 +1,148 @@
-import { useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet, Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { formatRupiah, productAtlas, type Product } from '../data/products'
+import { RibbonBow } from './CherishArtwork'
 import { MaterialIcon } from './MaterialIcon'
 
-export function Brand() {
-  return <Link className="brand" to="/" aria-label="Cherish Bakery home"><MaterialIcon name="bakery_dining" /><span><strong>Cherish</strong><small>Bakery</small></span></Link>
-}
-
-export function Header() {
-  const [open, setOpen] = useState(false)
-  const { count } = useCart()
-  const location = useLocation()
-  const links = [['/', 'Beranda'], ['/menu', 'Produk'], ['/promo', 'Promo'], ['/about', 'Tentang Kami'], ['/contact', 'Kontak']]
-  const close = () => setOpen(false)
+export function ProductImage({ product, className = '' }: { product: Product; className?: string }) {
   return (
-    <header className="site-header">
-      <div className="nav-shell">
-        <Brand />
-        <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Navigasi utama">
-          {links.map(([to, label]) => <NavLink key={label} to={to} end={to === '/'} onClick={close} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}
-        </nav>
-        <div className="nav-actions">
-          <Link className="icon-button hide-mobile" to="/menu" aria-label="Cari produk"><MaterialIcon name="search" /></Link>
-          <Link className="icon-button cart-link" to="/cart" aria-label={`Keranjang, ${count} item`}><MaterialIcon name="shopping_bag" />{count > 0 && <span>{count}</span>}</Link>
-          <Link className="icon-button hide-mobile" to="/login" aria-label="Akun"><MaterialIcon name="account_circle" /></Link>
-          <button className="icon-button menu-button" onClick={() => setOpen(!open)} aria-label="Buka menu"><MaterialIcon name={open ? 'close' : 'menu'} /></button>
-        </div>
-      </div>
-      {location.pathname === '/menu' && <div className="mobile-search"><MaterialIcon name="search" /><input aria-label="Cari produk" placeholder="Cari roti, cake, atau pastry..." /></div>}
-    </header>
+    <div
+      className={`rounded-2xl bg-cover bg-no-repeat ${className}`}
+      style={{
+        backgroundImage: `url(${productAtlas})`,
+        backgroundSize: '300% 300%',
+        backgroundPosition: product.position,
+      }}
+      role="img"
+      aria-label={product.name}
+    />
   )
 }
 
-export function ProductImage({ product, className = '' }: { product: Product; className?: string }) {
-  return <div className={`atlas-image ${className}`} role="img" aria-label={product.name} style={{ backgroundImage: `url(${productAtlas})`, backgroundPosition: product.position }} />
+export function SectionHeading({ eyebrow, title, action }: { eyebrow?: string; title: string; action?: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        {eyebrow && (
+          <span className="block text-xs font-extrabold tracking-widest uppercase text-[var(--maroon)] mb-1">
+            {eyebrow}
+          </span>
+        )}
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--espresso)]">{title}</h2>
+      </div>
+      {action}
+    </div>
+  )
 }
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart()
   return (
-    <article className="product-card">
-      <Link to={`/menu/${product.slug}`} className="product-photo-link"><ProductImage product={product} /></Link>
-      <div className="product-card-body">
-        <span className="eyebrow">{product.category}</span>
-        <Link to={`/menu/${product.slug}`}><h3>{product.name}</h3></Link>
-        <p>{product.description}</p>
-        <div className="product-card-bottom"><strong>{formatRupiah(product.price)}</strong><button onClick={() => addItem(product.id)} aria-label={`Tambah ${product.name}`}><MaterialIcon name="add_shopping_cart" /></button></div>
+    <article className="m3-card p-4 flex flex-col justify-between">
+      <div>
+        <Link to={`/menu/${product.slug}`} className="block relative h-36 rounded-2xl overflow-hidden bg-[var(--cream-deep)] mb-3">
+          <ProductImage product={product} className="w-full h-full" />
+          <span className="cherish-sticker absolute top-2.5 left-2.5 !text-[10px] !py-1 !px-2.5">
+            {product.badge}
+          </span>
+        </Link>
+        <Link to={`/menu/${product.slug}`} className="block font-bold text-base text-[var(--espresso)] hover:text-[var(--maroon)]">
+          {product.name}
+        </Link>
+        <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-2">{product.description}</p>
+      </div>
+      <div className="flex items-center justify-between mt-4 pt-2">
+        <span className="font-extrabold text-base text-[var(--maroon)]">{formatRupiah(product.price)}</span>
+        <button
+          type="button"
+          onClick={() => addItem(product.id)}
+          aria-label={`Tambah ${product.name} ke keranjang`}
+          className="w-9 h-9 rounded-xl bg-[var(--maroon)] text-[var(--ivory)] flex items-center justify-center hover:bg-[var(--maroon-dark)] active:scale-95 transition"
+        >
+          <MaterialIcon name="add" />
+        </button>
       </div>
     </article>
   )
 }
 
-function Toast() {
-  const { notice, clearNotice } = useCart()
-  if (!notice) return null
-  return <div className="toast" role="status"><span>✓</span>{notice}<button onClick={clearNotice} aria-label="Tutup"><MaterialIcon name="close" /></button></div>
-}
-
-export function Footer() {
+export function Brand() {
   return (
-    <footer id="footer" className="site-footer">
-      <div className="footer-grid">
-        <div><Brand /><p>Bakery & pâtisserie dengan berbagai pilihan roti, pastry, dan cake untuk setiap momen istimewa.</p><div className="socials"><span>◎</span><span>♪</span><span>▶</span></div></div>
-        <div><h3>Menu</h3><Link to="/menu">Semua Produk</Link><Link to="/menu">Roti</Link><Link to="/menu">Pastry</Link><Link to="/menu">Cake</Link></div>
-        <div><h3>Bantuan</h3><Link to="/orders">Cara Pemesanan</Link><Link to="/checkout">Pengiriman</Link><Link to="/checkout">Pembayaran</Link><Link to="/contact">FAQ</Link></div>
-        <div><h3>Tentang Kami</h3><Link to="/about">Cerita Cherish</Link><Link to="/contact">Lokasi Toko</Link><Link to="/contact">Kerja Sama</Link><Link to="/contact">Kontak Kami</Link></div>
+    <Link to="/" className="flex items-center gap-2.5 shrink-0">
+      <RibbonBow size={26} />
+      <div className="leading-none">
+        <span className="cherish-script text-2xl sm:text-[27px] text-[var(--maroon)]">cherish 21</span>
+        <span className="ml-1.5 text-[10px] font-extrabold tracking-[0.2em] text-[var(--maroon)]">BAKERY</span>
       </div>
-      <div className="footer-bottom"><span>© 2026 Cherish Bakery. All rights reserved.</span><span>Kebijakan Privasi &nbsp; · &nbsp; Syarat & Ketentuan</span></div>
-    </footer>
+    </Link>
   )
 }
 
 export function StorefrontLayout() {
-  return <><Header /><main><Outlet /></main><Footer /><nav className="bottom-nav"><NavLink to="/"><MaterialIcon name="home" /><span>Beranda</span></NavLink><NavLink to="/menu"><MaterialIcon name="bakery_dining" /><span>Menu</span></NavLink><NavLink to="/promo"><MaterialIcon name="local_offer" /><span>Promo</span></NavLink><NavLink to="/orders"><MaterialIcon name="receipt_long" /><span>Pesanan</span></NavLink><NavLink to="/login"><MaterialIcon name="person" /><span>Profil</span></NavLink></nav><Toast /></>
-}
+  const { count } = useCart()
 
-export function SectionHeading({ eyebrow, title, copy, action }: { eyebrow?: string; title: string; copy?: string; action?: string }) {
-  return <div className="section-heading"><div>{eyebrow && <span className="script-accent">{eyebrow}</span>}<h2>{title}</h2>{copy && <p>{copy}</p>}</div>{action && <Link to="/menu" className="text-link">{action}<MaterialIcon name="arrow_forward" /></Link>}</div>
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--ivory)]">
+      <header className="sticky top-0 z-40 bg-[var(--ivory)] cherish-scallop-bottom border-b border-[var(--maroon)]/10">
+        <div className="max-w-[1220px] mx-auto px-4 sm:px-8 h-[74px] flex items-center justify-between gap-4">
+          <Brand />
+
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[var(--espresso)]">
+            <NavLink to="/" end className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
+              Beranda
+            </NavLink>
+            <NavLink to="/menu" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
+              Menu Roti &amp; Cake
+            </NavLink>
+            <NavLink to="/promo" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
+              Hampers Box
+            </NavLink>
+            <NavLink to="/orders" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
+              Cek Pesanan
+            </NavLink>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/cart"
+              className="m3-pill bg-[var(--yellow)] text-[var(--espresso)] shadow-sm hover:bg-[var(--yellow-bright)] !py-2.5 !px-4 sm:!px-5"
+            >
+              <MaterialIcon name="shopping_bag" />
+              <span className="hidden sm:inline">Pesan Online</span>
+              {count > 0 && (
+                <span className="ml-1 bg-[var(--maroon)] text-[var(--ivory)] text-xs font-extrabold px-2 py-0.5 rounded-full">
+                  {count}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        <Outlet />
+      </main>
+
+      <footer className="cherish-maroon-grid text-[var(--ivory)] mt-14">
+        <div className="max-w-[1220px] mx-auto px-6 py-10 grid sm:grid-cols-3 gap-8 items-center">
+          <div>
+            <div className="cherish-script text-2xl text-[var(--yellow)]">cherish 21 bakery</div>
+            <p className="text-xs text-[var(--ivory)]/85 mt-2 leading-relaxed">
+              Rasa Klasik dari Oven • Spesialis Roti Sisir &amp; Marble Cake<br />
+              Surabaya Timur • IG: @cherish21bakery
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-5 text-xs font-semibold">
+            <Link to="/menu" className="hover:text-[var(--yellow)]">Menu</Link>
+            <Link to="/promo" className="hover:text-[var(--yellow)]">Hampers</Link>
+            <Link to="/orders" className="hover:text-[var(--yellow)]">Lacak Pesanan</Link>
+            <Link to="/about" className="hover:text-[var(--yellow)]">Tentang Kami</Link>
+          </div>
+          <div className="sm:text-right text-xs text-[var(--ivory)]/80">
+            © 2026 Cherish 21 Bakery Surabaya
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
 }

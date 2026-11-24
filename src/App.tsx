@@ -1,15 +1,18 @@
 import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { CartProvider } from './context/CartContext'
 import { StorefrontLayout } from './components/Storefront'
-import { AuthPage } from './pages/AuthPage'
-import { AdminDashboard } from './pages/AdminDashboard'
-import { AdminModulePage } from './pages/AdminModulePage'
+import { CartProvider } from './context/CartContext'
+import { StoreOperationsProvider } from './context/StoreOperationsContext'
 import { CartPage } from './pages/CartPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { HomePage } from './pages/HomePage'
-import { ProductDetailPage } from './pages/ProductDetailPage'
 import { AboutPage, CheckoutPage, ContactPage, OrdersPage, PromoPage } from './pages/InfoPages'
+import { KasirPosPage } from './pages/KasirPosPage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
+import { StaffFinancePage } from './pages/StaffFinancePage'
+import { StaffKitchenPage } from './pages/StaffKitchenPage'
+import { StaffLoginPage } from './pages/StaffLoginPage'
+import { StaffPortalLayout } from './pages/StaffPortalLayout'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -22,29 +25,38 @@ function ScrollToTop() {
 function App() {
   return (
     <HashRouter>
-      <CartProvider>
-        <ScrollToTop />
-        <Routes>
-          <Route element={<StorefrontLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="menu" element={<CatalogPage />} />
-            <Route path="produk" element={<Navigate to="/menu" replace />} />
-            <Route path="menu/:slug" element={<ProductDetailPage />} />
-            <Route path="cart" element={<CartPage />} />
-            <Route path="checkout" element={<CheckoutPage />} />
-            <Route path="orders" element={<OrdersPage />} />
-            <Route path="promo" element={<PromoPage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="contact" element={<ContactPage />} />
-          </Route>
-          <Route path="login" element={<AuthPage mode="login" />} />
-          <Route path="register" element={<AuthPage mode="register" />} />
-          <Route path="forgot-password" element={<AuthPage mode="forgot" />} />
-          <Route path="admin" element={<AdminDashboard />} />
-          <Route path="admin/:module" element={<AdminModulePage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </CartProvider>
+      <StoreOperationsProvider>
+        <CartProvider>
+          <ScrollToTop />
+          <Routes>
+            {/* Public Customer Storefront */}
+            <Route element={<StorefrontLayout />}>
+              <Route index element={<HomePage />} />
+              <Route path="menu" element={<CatalogPage />} />
+              <Route path="produk" element={<Navigate to="/menu" replace />} />
+              <Route path="menu/:slug" element={<ProductDetailPage />} />
+              <Route path="cart" element={<CartPage />} />
+              <Route path="checkout" element={<CheckoutPage />} />
+              <Route path="orders" element={<OrdersPage />} />
+              <Route path="promo" element={<PromoPage />} />
+              <Route path="about" element={<AboutPage />} />
+              <Route path="contact" element={<ContactPage />} />
+            </Route>
+
+            {/* Protected Internal Staff Portal (Not linked in Storefront) */}
+            <Route path="staff/login" element={<StaffLoginPage />} />
+            <Route path="staff" element={<StaffPortalLayout />}>
+              <Route index element={<Navigate to="/staff/kasir" replace />} />
+              <Route path="kasir" element={<KasirPosPage />} />
+              <Route path="dapur" element={<StaffKitchenPage />} />
+              <Route path="keuangan" element={<StaffFinancePage />} />
+            </Route>
+
+            <Route path="admin/*" element={<Navigate to="/staff/login" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </CartProvider>
+      </StoreOperationsProvider>
     </HashRouter>
   )
 }

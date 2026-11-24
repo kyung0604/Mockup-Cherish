@@ -1,24 +1,243 @@
-import { useMemo, useState } from 'react'
-import heroImage from '../assets/cherish-hero.png'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { RibbonBow } from '../components/CherishArtwork'
 import { MaterialIcon } from '../components/MaterialIcon'
-import { ProductCard, SectionHeading } from '../components/Storefront'
-import { products } from '../data/products'
+import { ProductImage } from '../components/Storefront'
+import { useCart } from '../context/CartContext'
+import { useStoreOperations, type FulfillmentType } from '../context/StoreOperationsContext'
+import { formatRupiah, products } from '../data/products'
 
-const categories = [
-  { label: 'Semua', icon: 'bakery_dining' }, { label: 'Roti', icon: 'breakfast_dining' }, { label: 'Pastry', icon: 'bakery_dining' }, { label: 'Cake', icon: 'cake' }, { label: 'Dessert', icon: 'cookie' }, { label: 'Minuman', icon: 'local_cafe' },
-]
+const categories = ['Semua', 'Roti Sisir', 'Marble Cake', 'Cookies', 'Hampers'] as const
 
 export function CatalogPage() {
-  const [category, setCategory] = useState('Semua')
+  const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>('Semua')
   const [query, setQuery] = useState('')
-  const [sort, setSort] = useState('popular')
-  const filtered = useMemo(() => products.filter((product) => (category === 'Semua' || product.category === category) && product.name.toLowerCase().includes(query.toLowerCase())).sort((a, b) => sort === 'low' ? a.price - b.price : sort === 'high' ? b.price - a.price : b.rating - a.rating), [category, query, sort])
+  const [customerName, setCustomerName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [fulfillment, setFulfillment] = useState<FulfillmentType>('Ambil di Toko')
+  const [scheduleTime, setScheduleTime] = useState('Hari Ini • 14:00 WIB')
+  const [paymentMethod, setPaymentMethod] = useState<'QRIS' | 'Transfer BCA'>('QRIS')
+  const { lines, addItem, setQuantity, subtotal, clearCart } = useCart()
+  const { createOrder } = useStoreOperations()
+  const navigate = useNavigate()
+
+  const items = lines
+    .map((line) => {
+      const product = products.find((p) => p.id === line.productId)
+      return product ? { product, qty: line.quantity } : null
+    })
+    .filter((entry): entry is { product: (typeof products)[number]; qty: number } => entry !== null)
+
+  const filtered = products.filter((p) => {
+    const matchCat = selectedCategory === 'Semua' || p.category === selectedCategory
+    const matchQ = p.name.toLowerCase().includes(query.toLowerCase())
+    return matchCat && matchQ
+  })
+
+  const handleCheckout = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (items.length === 0) return
+    const order = createOrder({
+      customerName: customerName.trim() || 'Pelanggan Online',
+      phone: phone.trim() || '0812-0000-0000',
+      source: 'Online Web',
+      fulfillment,
+      scheduleTime,
+      paymentMethod,
+      items: items.map((i) => ({ productId: i.product.id, name: i.product.name, qty: i.qty, price: i.product.price })),
+      total: subtotal,
+    })
+    clearCart()
+    navigate(`/orders?track=${encodeURIComponent(order.id)}`)
+  }
+
   return (
-    <>
-      <section className="catalog-hero page-shell"><div><span className="script-accent">Our Catalog</span><h1>Katalog<br />Produk</h1><p>Temukan beragam pilihan roti, pastry, dan cake artisan yang selalu fresh dari dapur Cherish Bakery.</p><a className="button primary" href="#catalog">Belanja Sekarang</a></div><img src={heroImage} alt="Koleksi roti Cherish Bakery" /></section>
-      <section className="category-section page-shell"><SectionHeading title="Jelajahi Kategori" /><div className="category-scroller">{categories.map(({ label, icon }) => <button key={label} className={category === label ? 'active' : ''} onClick={() => setCategory(label)}><MaterialIcon name={icon} /><span>{label}</span></button>)}</div></section>
-      <section id="catalog" className="catalog-section page-shell"><SectionHeading title="Pilihan Produk Kami" copy="Roti, pastry, dan cake favorit, dibuat dengan bahan berkualitas dan resep andalan." /><div className="catalog-toolbar"><label><MaterialIcon name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari produk..." /></label><select aria-label="Urutkan produk" value={sort} onChange={(event) => setSort(event.target.value)}><option value="popular">Urutkan: Paling Populer</option><option value="low">Harga Terendah</option><option value="high">Harga Tertinggi</option></select></div>{filtered.length ? <div className="product-grid">{filtered.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="empty-state"><MaterialIcon name="search_off" /><h3>Produk tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p></div>}</section>
-      <section className="promo-banner page-shell"><div><span className="script-accent">Minggu ini</span><h2>Promo Spesial</h2><p>Nikmati potongan harga hingga 20% untuk pilihan roti dan cake favorit.</p><button className="button light">Lihat Promo</button></div><div className="promo-product" /></section>
-    </>
+    <div className="max-w-[1220px] mx-auto px-4 sm:px-8 py-8 grid lg:grid-cols-[1.65fr_1fr] gap-8 items-start">
+      {/* Left: Catalog */}
+      <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--espresso)]">Menu Roti &amp; Cake</h1>
+            <p className="text-xs text-[var(--slate)] mt-1">Pilih langsung dari oven Surabaya Timur</p>
+          </div>
+          <div className="flex items-center gap-2 bg-[var(--cream)] px-4 py-2.5 rounded-full border border-[var(--maroon)]/10">
+            <MaterialIcon name="search" className="text-[var(--slate)] !text-[18px]" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari roti sisir, marble cake..."
+              className="bg-transparent outline-none text-sm w-52"
+            />
+          </div>
+        </div>
+
+        {/* M3 Filter Chips */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`m3-pill !py-2 !px-4 !text-xs ${
+                selectedCategory === cat
+                  ? 'bg-[var(--maroon)] text-[var(--ivory)]'
+                  : 'bg-[var(--cream)] text-[var(--espresso)] hover:bg-[var(--cream-deep)]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {filtered.map((p) => {
+            const inCart = items.find((i) => i.product.id === p.id)
+            return (
+              <article key={p.id} className="m3-card p-4 flex flex-col justify-between">
+                <div>
+                  <div className="relative h-32 rounded-2xl overflow-hidden bg-[var(--cream-deep)] mb-3">
+                    <ProductImage product={p} className="w-full h-full" />
+                    <span className="cherish-sticker absolute top-2 left-2 !text-[10px] !py-0.5 !px-2.5">
+                      {p.badge}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-sm text-[var(--espresso)]">{p.name}</h3>
+                  <p className="font-extrabold text-[var(--maroon)] text-sm mt-1 mb-3">{formatRupiah(p.price)}</p>
+                </div>
+                {inCart ? (
+                  <div className="flex items-center justify-between bg-[var(--yellow)] rounded-full px-3 py-1.5 font-extrabold text-sm">
+                    <button type="button" onClick={() => setQuantity(p.id, inCart.qty - 1)} className="px-2">−</button>
+                    <span>{inCart.qty}</span>
+                    <button type="button" onClick={() => addItem(p.id)} className="px-2">+</button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => addItem(p.id)}
+                    className="m3-pill w-full bg-[var(--maroon)] text-[var(--ivory)] !py-2 !text-xs hover:bg-[var(--maroon-dark)]"
+                  >
+                    + Tambah
+                  </button>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Right: Box-Themed Checkout Panel */}
+      <aside className="rounded-[28px] overflow-hidden border-2 border-[var(--maroon)]/15 shadow-lg bg-[var(--ivory)] sticky top-24">
+        <div className="cherish-maroon-grid px-5 py-4 text-[var(--ivory)] flex items-center justify-between">
+          <div>
+            <h2 className="font-extrabold text-lg">Keranjang Manismu</h2>
+            <p className="text-xs text-[var(--yellow)]">Siap dikemas dalam box pita Cherish 21</p>
+          </div>
+          <div className="bg-[var(--ivory)] px-2.5 py-1.5 rounded-xl">
+            <RibbonBow size={22} />
+          </div>
+        </div>
+
+        <form onSubmit={handleCheckout} className="p-5 space-y-4">
+          {items.length === 0 ? (
+            <div className="text-center py-8 text-sm text-[var(--slate)]">
+              Keranjang masih kosong. Yuk pilih roti sisir hangat!
+            </div>
+          ) : (
+            <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+              {items.map((item) => (
+                <div key={item.product.id} className="flex items-center justify-between bg-[var(--cream)] px-3.5 py-2.5 rounded-xl text-xs">
+                  <span className="font-semibold">{item.qty}x {item.product.name}</span>
+                  <span className="font-extrabold text-[var(--maroon)]">{formatRupiah(item.product.price * item.qty)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              required
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="Nama Pemesan"
+              className="bg-[var(--cream)] px-3 py-2 rounded-xl text-xs outline-none border border-[var(--maroon)]/10"
+            />
+            <input
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="No. WhatsApp"
+              className="bg-[var(--cream)] px-3 py-2 rounded-xl text-xs outline-none border border-[var(--maroon)]/10"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {(['Ambil di Toko', 'Kurir Instan'] as const).map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => setFulfillment(opt)}
+                className={`m3-pill !py-2 !px-3 !text-xs ${
+                  fulfillment === opt
+                    ? 'bg-[var(--maroon)] text-[var(--ivory)]'
+                    : 'bg-[var(--cream)] text-[var(--espresso)]'
+                }`}
+              >
+                <MaterialIcon name={opt === 'Ambil di Toko' ? 'storefront' : 'local_shipping'} className="!text-[16px]" />
+                {opt}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {['Hari Ini • 14:00 WIB', 'Besok • 09:00 WIB'].map((slot) => (
+              <button
+                key={slot}
+                type="button"
+                onClick={() => setScheduleTime(slot)}
+                className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition ${
+                  scheduleTime === slot
+                    ? 'bg-[var(--yellow)] text-[var(--espresso)]'
+                    : 'bg-[var(--cream)] text-[var(--slate)]'
+                }`}
+              >
+                {slot}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex gap-2 text-xs">
+            {(['QRIS', 'Transfer BCA'] as const).map((pay) => (
+              <button
+                key={pay}
+                type="button"
+                onClick={() => setPaymentMethod(pay)}
+                className={`flex-1 py-2 rounded-xl font-bold border ${
+                  paymentMethod === pay
+                    ? 'border-[var(--maroon)] bg-[var(--maroon-soft)] text-[var(--maroon)]'
+                    : 'border-transparent bg-[var(--cream)] text-[var(--slate)]'
+                }`}
+              >
+                {pay}
+              </button>
+            ))}
+          </div>
+
+          <div className="border-t border-dashed border-[var(--maroon)]/25 pt-3">
+            <div className="flex justify-between font-extrabold text-base mb-3">
+              <span>Total</span>
+              <span className="text-[var(--maroon)]">{formatRupiah(subtotal)}</span>
+            </div>
+            <button
+              type="submit"
+              disabled={items.length === 0}
+              className="m3-pill w-full bg-[var(--maroon)] text-[var(--ivory)] !py-3 disabled:opacity-45 hover:bg-[var(--maroon-dark)]"
+            >
+              Buat Pesanan &amp; Bayar {paymentMethod}
+              <MaterialIcon name="arrow_forward" />
+            </button>
+          </div>
+        </form>
+      </aside>
+    </div>
   )
 }

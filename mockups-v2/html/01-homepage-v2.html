@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ivory: #FFFDF8;
+    --cream: #FAF3E3;
+    --cream-deep: #F3E6CE;
+    --maroon: #9B1B26;
+    --maroon-dark: #7A121C;
+    --maroon-soft: #FDF0F1;
+    --yellow: #FDE992;
+    --yellow-bright: #FCE166;
+    --espresso: #2D1B19;
+    --slate: #6D5A57;
+  }
+  body {
+    width: 1440px;
+    height: 900px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--ivory);
+    color: var(--espresso);
+    -webkit-font-smoothing: antialiased;
+  }
+  .script-logo {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .maroon-grid {
+    background-color: var(--maroon);
+    background-image:
+      linear-gradient(rgba(255, 253, 248, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 253, 248, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .scallop-bottom {
+    position: relative;
+  }
+  .scallop-bottom::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -14px;
+    height: 15px;
+    background-image: radial-gradient(circle at 18px 0px, var(--ivory) 15px, transparent 15.5px);
+    background-size: 36px 15px;
+    background-repeat: repeat-x;
+    z-index: 5;
+  }
+  .m3-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+  }
+  .m3-card {
+    background: var(--cream);
+    border-radius: 24px;
+    border: 1px solid rgba(155, 27, 38, 0.08);
+    box-shadow: 0 6px 24px rgba(45, 27, 25, 0.06);
+  }
+  .sticker-yellow {
+    background: var(--yellow);
+    color: var(--espresso);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(45, 27, 25, 0.12);
+    border: 2px solid #FFFDF8;
+  }
+  .ribbon-bow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--maroon);
+  }
+</style></head><body>
+  <div style="height:100%;display:flex;flex-direction:column;">
+    <header class="scallop-bottom" style="height:76px;background:var(--ivory);padding:0 56px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg width="26" height="20" viewBox="0 0 26 20" fill="none"><path d="M13 10C9 4 2 3 2 8.5C2 13 8 12 13 10ZM13 10C17 4 24 3 24 8.5C24 13 18 12 13 10Z" fill="#9B1B26"/><path d="M11 11L7 19M15 11L19 19" stroke="#9B1B26" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="10" r="2.6" fill="#7A121C"/></svg>
+        <div>
+          <span class="script-logo" style="font-size:28px;color:var(--maroon);">cherish 21</span>
+          <span style="font-size:11px;font-weight:700;color:var(--maroon);letter-spacing:2px;margin-left:4px;">BAKERY</span>
+        </div>
+      </div>
+      <nav style="display:flex;gap:32px;font-weight:600;font-size:15px;color:var(--espresso);">
+        <span style="color:var(--maroon);">Beranda</span>
+        <span>Menu Roti &amp; Cake</span>
+        <span>Hampers Box</span>
+        <span>Cek Pesanan</span>
+      </nav>
+      <div class="m3-pill" style="background:var(--yellow);color:var(--espresso);box-shadow:0 3px 10px rgba(155,27,38,0.12);">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 22q-.825 0-1.412-.587T4 20V8q0-.825.588-1.412T6 6h2q0-1.65 1.175-2.825T12 2t2.825 1.175T16 6h2q.825 0 1.413.588T20 8v12q0 .825-.587 1.413T18 22zm4-16h4q0-.825-.587-1.412T12 4t-1.412.588T10 6m5 5q.425 0 .713-.288T16 10V8h-2v2q0 .425.288.713T15 11m-6 0q.425 0 .713-.288T10 10V8H8v2q0 .425.288.713T9 11"/></svg> Pesan Online
+      </div>
+    </header>
+
+    <section class="maroon-grid" style="padding:44px 56px 38px;display:grid;grid-template-columns:1.15fr 0.85fr;align-items:center;gap:36px;color:var(--ivory);">
+      <div>
+        <div class="sticker-yellow" style="margin-bottom:18px;">✨ Rasa Klasik dari Oven • Surabaya Timur</div>
+        <h1 style="font-size:48px;line-height:1.12;font-weight:800;margin-bottom:16px;">Roti Sisir Lembut &amp;<br>Marble Cake Hangat</h1>
+        <p style="font-size:17px;line-height:1.55;color:rgba(255,253,248,0.9);max-width:540px;margin-bottom:26px;">
+          Dipanggang fresh setiap pagi dengan mentega pilihan. Dikemas cantik dalam box pita Cherish 21 untuk dinikmati sendiri maupun hadiah spesial.
+        </p>
+        <div style="display:flex;gap:14px;align-items:center;">
+          <div class="m3-pill" style="background:var(--yellow);color:var(--espresso);padding:13px 26px;font-size:15px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 22q-.825 0-1.412-.587T4 20V8q0-.825.588-1.412T6 6h2q0-1.65 1.175-2.825T12 2t2.825 1.175T16 6h2q.825 0 1.413.588T20 8v12q0 .825-.587 1.413T18 22zm4-16h4q0-.825-.587-1.412T12 4t-1.412.588T10 6m5 5q.425 0 .713-.288T16 10V8h-2v2q0 .425.288.713T15 11m-6 0q.425 0 .713-.288T10 10V8H8v2q0 .425.288.713T9 11"/></svg> Pesan Sekarang
+          </div>
+          <div class="m3-pill" style="background:transparent;color:var(--ivory);border:1.5px solid rgba(255,253,248,0.7);padding:12px 24px;font-size:15px;">
+            Lihat Box Hampers <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.175 13H5q-.425 0-.712-.288T4 12t.288-.712T5 11h11.175l-4.9-4.9q-.3-.3-.288-.7t.313-.7q.3-.275.7-.288t.7.288l6.6 6.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-6.6 6.6q-.275.275-.687.275T11.3 19.3q-.3-.3-.3-.712t.3-.713z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;justify-content:center;align-items:center;">
+        <div style="background:var(--cream);padding:26px 32px;border-radius:32px;box-shadow:0 18px 40px rgba(0,0,0,0.28);border:3px solid var(--ivory);position:relative;">
+          
+<svg width="310" height="230" viewBox="0 0 310 230" fill="none">
+  <defs>
+    <pattern id="boxGrid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M 14 0 L 0 0 0 14" fill="none" stroke="rgba(255,253,248,0.22)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="155" cy="206" rx="125" ry="16" fill="rgba(45,27,25,0.24)"/>
+  <!-- box base maroon -->
+  <rect x="42" y="96" width="226" height="102" rx="8" fill="#9B1B26"/>
+  <rect x="42" y="96" width="226" height="102" rx="8" fill="url(#boxGrid)"/>
+  <!-- box text -->
+  <text x="155" y="154" text-anchor="middle" fill="#FFFDF8" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif">Roti Sisir &amp; Marble Cake</text>
+  <text x="155" y="172" text-anchor="middle" fill="#FDE992" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif">SPECIALIST • SURABAYA</text>
+  <!-- scalloped ivory lid -->
+  <path d="M34 52 H276 V106 C266 116 252 116 242 106 C232 116 218 116 208 106 C198 116 184 116 174 106 C164 116 150 116 140 106 C130 116 116 116 106 106 C96 116 82 116 72 106 C62 116 44 116 34 106 Z" fill="#FFFDF8" stroke="#E8DEC8" stroke-width="1.5"/>
+  <!-- logo on lid -->
+  <text x="155" y="83" text-anchor="middle" fill="#9B1B26" font-size="25" font-style="italic" font-weight="700" font-family="Georgia, serif">cherish 21</text>
+  <text x="195" y="96" text-anchor="middle" fill="#9B1B26" font-size="9" letter-spacing="2" font-family="Segoe UI, sans-serif">BAKERY</text>
+  <!-- red ribbon -->
+  <path d="M84 52 V198" stroke="#B71C2B" stroke-width="5"/>
+  <path d="M34 78 H276" stroke="#B71C2B" stroke-width="4" opacity="0.35"/>
+  <circle cx="84" cy="52" r="6" fill="#9B1B26"/>
+  <path d="M84 52 C68 34 50 42 58 55 C64 62 78 56 84 52 Z" fill="#B71C2B"/>
+  <path d="M84 52 C100 34 118 42 110 55 C104 62 90 56 84 52 Z" fill="#B71C2B"/>
+</svg>
+          <div class="sticker-yellow" style="position:absolute;top:-14px;right:-16px;transform:rotate(6deg);">★ 4.9 Best Seller!</div>
+          <div class="sticker-yellow" style="position:absolute;bottom:-12px;left:-14px;background:var(--ivory);color:var(--maroon);border-color:var(--yellow);">Freshly Baked Daily</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="flex:1;padding:28px 56px;background:var(--ivory);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;">
+        <div>
+          <span style="font-size:12px;font-weight:800;color:var(--maroon);letter-spacing:1.5px;">SPESIALIS KAMI</span>
+          <h2 style="font-size:24px;font-weight:800;">Favorit Pelanggan Hari Ini</h2>
+        </div>
+        <span style="font-size:14px;font-weight:700;color:var(--maroon);display:flex;align-items:center;gap:4px;">Lihat Semua Menu <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.175 13H5q-.425 0-.712-.288T4 12t.288-.712T5 11h11.175l-4.9-4.9q-.3-.3-.288-.7t.313-.7q.3-.275.7-.288t.7.288l6.6 6.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-6.6 6.6q-.275.275-.687.275T11.3 19.3q-.3-.3-.3-.712t.3-.713z"/></svg></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+        
+          <div class="m3-card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="height:105px;border-radius:16px;background:linear-gradient(135deg, #E8A84922, #E8A84955);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px;">
+                <div style="width:74px;height:52px;border-radius:16px;background:#E8A849;box-shadow:0 6px 14px rgba(0,0,0,0.15);"></div>
+                <span class="sticker-yellow" style="position:absolute;top:8px;left:8px;font-size:10px;padding:3px 9px;">Best Seller</span>
+              </div>
+              <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Roti Sisir Mentega Klasik</div>
+              <div style="font-size:12px;color:var(--slate);line-height:1.4;">Isi 8 slice lembut, olesan butter melimpah</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+              <span style="font-weight:800;font-size:16px;color:var(--maroon);">Rp 45.000</span>
+              <div style="width:36px;height:36px;border-radius:12px;background:var(--maroon);color:var(--ivory);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 13H6q-.425 0-.712-.288T5 12t.288-.712T6 11h5V6q0-.425.288-.712T12 5t.713.288T13 6v5h5q.425 0 .713.288T19 12t-.288.713T18 13h-5v5q0 .425-.288.713T12 19t-.712-.288T11 18z"/></svg></div>
+            </div>
+          </div>
+        
+          <div class="m3-card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="height:105px;border-radius:16px;background:linear-gradient(135deg, #8C4A2722, #8C4A2755);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px;">
+                <div style="width:74px;height:52px;border-radius:16px;background:#8C4A27;box-shadow:0 6px 14px rgba(0,0,0,0.15);"></div>
+                <span class="sticker-yellow" style="position:absolute;top:8px;left:8px;font-size:10px;padding:3px 9px;">Signature</span>
+              </div>
+              <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Marble Cake Jadul</div>
+              <div style="font-size:12px;color:var(--slate);line-height:1.4;">Motif coklat-vanilla klasik super moist</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+              <span style="font-weight:800;font-size:16px;color:var(--maroon);">Rp 85.000</span>
+              <div style="width:36px;height:36px;border-radius:12px;background:var(--maroon);color:var(--ivory);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 13H6q-.425 0-.712-.288T5 12t.288-.712T6 11h5V6q0-.425.288-.712T12 5t.713.288T13 6v5h5q.425 0 .713.288T19 12t-.288.713T18 13h-5v5q0 .425-.288.713T12 19t-.712-.288T11 18z"/></svg></div>
+            </div>
+          </div>
+        
+          <div class="m3-card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="height:105px;border-radius:16px;background:linear-gradient(135deg, #5A382522, #5A382555);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px;">
+                <div style="width:74px;height:52px;border-radius:16px;background:#5A3825;box-shadow:0 6px 14px rgba(0,0,0,0.15);"></div>
+                <span class="sticker-yellow" style="position:absolute;top:8px;left:8px;font-size:10px;padding:3px 9px;">Baru Oven</span>
+              </div>
+              <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Giant Choco Cookie</div>
+              <div style="font-size:12px;color:var(--slate);line-height:1.4;">Chunky dark chocolate renyah di luar</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+              <span style="font-weight:800;font-size:16px;color:var(--maroon);">Rp 32.000</span>
+              <div style="width:36px;height:36px;border-radius:12px;background:var(--maroon);color:var(--ivory);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 13H6q-.425 0-.712-.288T5 12t.288-.712T6 11h5V6q0-.425.288-.712T12 5t.713.288T13 6v5h5q.425 0 .713.288T19 12t-.288.713T18 13h-5v5q0 .425-.288.713T12 19t-.712-.288T11 18z"/></svg></div>
+            </div>
+          </div>
+        
+          <div class="m3-card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="height:105px;border-radius:16px;background:linear-gradient(135deg, #9B1B2622, #9B1B2655);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px;">
+                <div style="width:74px;height:52px;border-radius:16px;background:#9B1B26;box-shadow:0 6px 14px rgba(0,0,0,0.15);"></div>
+                <span class="sticker-yellow" style="position:absolute;top:8px;left:8px;font-size:10px;padding:3px 9px;">Hadiah</span>
+              </div>
+              <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Cherish Box Hampers Pita</div>
+              <div style="font-size:12px;color:var(--slate);line-height:1.4;">Box maroon grid + pita & kartu ucapan</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+              <span style="font-weight:800;font-size:16px;color:var(--maroon);">Rp 145.000</span>
+              <div style="width:36px;height:36px;border-radius:12px;background:var(--maroon);color:var(--ivory);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11 13H6q-.425 0-.712-.288T5 12t.288-.712T6 11h5V6q0-.425.288-.712T12 5t.713.288T13 6v5h5q.425 0 .713.288T19 12t-.288.713T18 13h-5v5q0 .425-.288.713T12 19t-.712-.288T11 18z"/></svg></div>
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  </div>
+</body></html>
