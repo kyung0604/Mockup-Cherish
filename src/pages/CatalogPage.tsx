@@ -17,6 +17,8 @@ export function CatalogPage() {
   const [fulfillment, setFulfillment] = useState<FulfillmentType>('Ambil di Toko')
   const [scheduleTime, setScheduleTime] = useState('Hari Ini • 14:00 WIB')
   const [paymentMethod, setPaymentMethod] = useState<'QRIS' | 'Transfer BCA'>('QRIS')
+  const [paymentProofUrl, setPaymentProofUrl] = useState<string>('')
+  const [paymentProofName, setPaymentProofName] = useState<string>('')
   const { lines, addItem, setQuantity, subtotal, clearCart } = useCart()
   const { createOrder } = useStoreOperations()
   const navigate = useNavigate()
@@ -34,6 +36,19 @@ export function CatalogPage() {
     return matchCat && matchQ
   })
 
+  const handleProofUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setPaymentProofName(file.name)
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPaymentProofUrl(reader.result)
+      }
+    }
+    reader.readAsDataURL(file)
+  }
+
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault()
     if (items.length === 0) return
@@ -44,10 +59,14 @@ export function CatalogPage() {
       fulfillment,
       scheduleTime,
       paymentMethod,
+      paymentProofUrl: paymentProofUrl || undefined,
+      paymentProofName: paymentProofName || undefined,
       items: items.map((i) => ({ productId: i.product.id, name: i.product.name, qty: i.qty, price: i.product.price })),
       total: subtotal,
     })
     clearCart()
+    setPaymentProofUrl('')
+    setPaymentProofName('')
     navigate(`/orders?track=${encodeURIComponent(order.id)}`)
   }
 
@@ -102,6 +121,12 @@ export function CatalogPage() {
                     </span>
                   </div>
                   <h3 className="font-bold text-sm text-[var(--espresso)]">{p.name}</h3>
+                  <div className="flex items-center gap-1 text-[11px] text-[var(--slate)] mt-0.5">
+                    <MaterialIcon name="star" filled className="!text-[13px] text-amber-500" />
+                    <strong className="text-[var(--espresso)]">{p.rating}</strong>
+                    <span>({p.reviewCount})</span>
+                    <span>• {p.soldLabel}</span>
+                  </div>
                   <p className="font-extrabold text-[var(--maroon)] text-sm mt-1 mb-3">{formatRupiah(p.price)}</p>
                 </div>
                 {inCart ? (
@@ -220,6 +245,49 @@ export function CatalogPage() {
                 {pay}
               </button>
             ))}
+          </div>
+
+          {/* Info Pembayaran & Upload Bukti Bayar */}
+          <div className="bg-[var(--cream)] rounded-2xl p-3.5 space-y-2.5 border border-[var(--maroon)]/15 text-xs">
+            <div className="font-bold text-[var(--espresso)]">
+              {paymentMethod === 'QRIS' ? (
+                <span>Scan QRIS: <strong>Cherish 21 Bakery Surabaya</strong></span>
+              ) : (
+                <span>Transfer BCA: <strong>123-456-7890</strong> a.n. Cherish 21 Bakery</span>
+              )}
+            </div>
+
+            <label className="block cursor-pointer">
+              <div className="flex items-center justify-between gap-2 bg-[var(--ivory)] px-3 py-2 rounded-xl border border-dashed border-[var(--maroon)]/40 hover:bg-[var(--yellow)]/30 transition">
+                <span className="flex items-center gap-2 font-semibold text-[var(--maroon)] truncate">
+                  <MaterialIcon name="upload_file" className="!text-[16px]" />
+                  {paymentProofName ? paymentProofName : 'Upload Bukti Bayar (Foto/SS)*'}
+                </span>
+                <span className="text-[10px] font-extrabold bg-[var(--yellow)] px-2 py-0.5 rounded-full shrink-0">
+                  {paymentProofUrl ? 'Ganti' : 'Pilih File'}
+                </span>
+              </div>
+              <input
+                type="file"
+                accept="image/*"
+                required={!paymentProofUrl}
+                onChange={handleProofUpload}
+                className="sr-only"
+              />
+            </label>
+
+            {paymentProofUrl && (
+              <div className="flex items-center gap-2.5 bg-[var(--ivory)] p-2 rounded-xl">
+                <img
+                  src={paymentProofUrl}
+                  alt="Preview bukti bayar"
+                  className="w-12 h-12 rounded-lg object-cover border border-[var(--maroon)]/15"
+                />
+                <div className="text-[11px] text-[#246A34] font-bold">
+                  ✓ Bukti pembayaran siap dikirim ke Admin
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="border-t border-dashed border-[var(--maroon)]/25 pt-3">

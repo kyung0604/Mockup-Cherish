@@ -3,7 +3,7 @@ import { CuteRotiMascot } from '../components/CherishArtwork'
 import { MaterialIcon } from '../components/MaterialIcon'
 import { ProductCard, SectionHeading } from '../components/Storefront'
 import { useStoreOperations, type OrderStatus } from '../context/StoreOperationsContext'
-import { formatRupiah, products } from '../data/products'
+import { formatRupiah, initialVouchers, products } from '../data/products'
 
 const statusSteps: { key: OrderStatus; label: string; desc: string }[] = [
   { key: 'masuk', label: 'Pesanan Diterima Kasir', desc: 'Terkonfirmasi oleh tim Cherish 21' },
@@ -72,19 +72,27 @@ export function OrdersPage() {
 export function PromoPage() {
   const hampers = products.filter((p) => p.category === 'Hampers' || p.category === 'Marble Cake')
   return (
-    <div className="max-w-[1220px] mx-auto px-4 sm:px-8 py-10">
-      <div className="cherish-maroon-grid rounded-[28px] p-8 text-[var(--ivory)] mb-8 flex flex-wrap items-center justify-between gap-6">
+    <div className="max-w-[1220px] mx-auto px-4 sm:px-8 py-10 space-y-8">
+      <div className="cherish-maroon-grid rounded-[28px] p-8 text-[var(--ivory)] flex flex-wrap items-center justify-between gap-6">
         <div>
-          <span className="cherish-sticker mb-3">🎁 Hampers &amp; Gift Box</span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold">Box Pita Ikonik Cherish 21</h1>
+          <span className="cherish-sticker mb-3">🎉 Promo &amp; Box Hampers</span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold">Paket Hemat Box Pita Cherish 21</h1>
           <p className="text-sm text-[var(--ivory)]/90 mt-2 max-w-xl">
-            Dikemas dengan tutup scalloped ivory, badan maroon grid, dan pita merah cantik plus kartu ucapan gratis.
+            Dikemas dengan tutup scalloped ivory, badan maroon grid, pita merah cantik, dan voucher spesial.
           </p>
         </div>
-        <Link to="/menu" className="m3-pill bg-[var(--yellow)] text-[var(--espresso)]">
-          Pesan Hampers Sekarang
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          {initialVouchers.filter((v) => v.active).map((v) => (
+            <div key={v.id} className="bg-[var(--ivory)] text-[var(--espresso)] px-4 py-3 rounded-2xl border-2 border-dashed border-[var(--maroon)]">
+              <div className="text-[11px] font-extrabold text-[var(--maroon)]">KODE: {v.code}</div>
+              <div className="font-extrabold text-sm">{v.title}</div>
+              <div className="text-[11px] text-[var(--slate)]">{v.desc}</div>
+            </div>
+          ))}
+        </div>
       </div>
+
+      <SectionHeading eyebrow="KOLEKSI HAMPERS" title="Box Pita & Marble Cake Pilihan" />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {hampers.map((p) => (
           <ProductCard key={p.id} product={p} />
@@ -110,20 +118,54 @@ export function CheckoutPage() {
 
 export function AboutPage() {
   return (
-    <div className="max-w-[900px] mx-auto px-4 sm:px-8 py-12">
-      <SectionHeading eyebrow="TENTANG KAMI" title="Cherish 21 Bakery — Surabaya Timur" />
-      <div className="m3-card p-7 space-y-4 text-sm leading-relaxed text-[var(--espresso)]">
-        <p>
-          <strong>Cherish 21 Bakery</strong> adalah spesialis Roti Sisir &amp; Marble Cake klasik di Surabaya Timur. Setiap roti dipanggang fresh dalam batch terukur agar selalu lembut saat tiba di tangan Anda.
-        </p>
-        <p>
-          Ikuti keseharian dapur kami di Instagram <strong>@cherish21bakery</strong>.
-        </p>
+    <div className="max-w-[1000px] mx-auto px-4 sm:px-8 py-12 space-y-8">
+      <SectionHeading eyebrow="TENTANG KAMI" title="Rasa Klasik dari Oven Surabaya Timur" />
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="m3-card p-7 space-y-4 text-sm leading-relaxed text-[var(--espresso)]">
+          <p>
+            <strong>Cherish 21 Bakery</strong> berawal dari resep roti sisir dan marble cake keluarga yang dipanggang fresh setiap pagi. Kami percaya setiap box pita merah-ivory kami membawa kehangatan untuk momen spesial keluarga Anda.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-2">
+            <span className="cherish-sticker">100% Butter Pilihan</span>
+            <span className="cherish-sticker">Tanpa Pengawet</span>
+            <span className="cherish-sticker">Fresh Daily</span>
+          </div>
+        </div>
+        <div className="m3-card p-7 space-y-3 text-sm">
+          <h3 className="font-extrabold text-lg text-[var(--maroon)]">Kenapa Roti Sisir Cherish 21?</h3>
+          <p className="text-[var(--slate)]">✓ Tekstur super lembut &amp; berlapis-lapis klasik</p>
+          <p className="text-[var(--slate)]">✓ Kemasan box pita maroon grid ikonik siap jadi hadiah</p>
+          <p className="text-[var(--slate)]">✓ Bisa pesan online atau datang langsung ke toko Surabaya Timur</p>
+        </div>
       </div>
     </div>
   )
 }
 
 export function ContactPage() {
-  return <AboutPage />
+  return (
+    <div className="max-w-[900px] mx-auto px-4 sm:px-8 py-12">
+      <SectionHeading eyebrow="KONTAK & LOKASI TOKO" title="Kunjungi Dapur Cherish 21 Bakery" />
+      <div className="m3-card p-7 grid sm:grid-cols-2 gap-6 items-center">
+        <div className="space-y-3 text-sm text-[var(--espresso)]">
+          <div>📍 <strong>Alamat:</strong> Surabaya Timur, Jawa Timur</div>
+          <div>🕒 <strong>Jam Buka:</strong> Setiap Hari • 08:00 – 19:00 WIB</div>
+          <div>📱 <strong>WhatsApp:</strong> 0819-0407-0098</div>
+          <div>📸 <strong>Instagram:</strong> @cherish21bakery</div>
+        </div>
+        <div className="bg-[var(--ivory)] rounded-2xl p-6 text-center border border-[var(--maroon)]/10 space-y-3">
+          <div className="font-extrabold text-base text-[var(--maroon)]">Tanya Stok atau Custom Hampers?</div>
+          <p className="text-xs text-[var(--slate)]">Tim admin kami siap bantu pemesanan acara, arisan, atau hampers perusahaan.</p>
+          <a
+            href="https://wa.me/6281904070098"
+            target="_blank"
+            rel="noreferrer"
+            className="m3-pill bg-[var(--maroon)] text-[var(--ivory)]"
+          >
+            Chat WhatsApp Admin
+          </a>
+        </div>
+      </div>
+    </div>
+  )
 }

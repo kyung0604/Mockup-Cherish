@@ -49,7 +49,14 @@ export function ProductCard({ product }: { product: Product }) {
         <Link to={`/menu/${product.slug}`} className="block font-bold text-base text-[var(--espresso)] hover:text-[var(--maroon)]">
           {product.name}
         </Link>
-        <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-2">{product.description}</p>
+        {/* Shopee-style Rating & Terjual */}
+        <div className="flex items-center gap-1.5 text-[11px] text-[var(--slate)] mt-1">
+          <MaterialIcon name="star" filled className="!text-[14px] text-amber-500" />
+          <strong className="text-[var(--espresso)]">{product.rating}</strong>
+          <span>({product.reviewCount})</span>
+          <span>• {product.soldLabel}</span>
+        </div>
+        <p className="text-xs text-[var(--slate)] mt-1.5 leading-relaxed line-clamp-2">{product.description}</p>
       </div>
       <div className="flex items-center justify-between mt-4 pt-2">
         <span className="font-extrabold text-base text-[var(--maroon)]">{formatRupiah(product.price)}</span>
@@ -87,15 +94,21 @@ export function StorefrontLayout() {
         <div className="max-w-[1220px] mx-auto px-4 sm:px-8 h-[74px] flex items-center justify-between gap-4">
           <Brand />
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[var(--espresso)]">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-[var(--espresso)]">
             <NavLink to="/" end className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
               Beranda
             </NavLink>
             <NavLink to="/menu" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
-              Menu Roti &amp; Cake
+              Menu
             </NavLink>
             <NavLink to="/promo" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
-              Hampers Box
+              Promo
+            </NavLink>
+            <NavLink to="/about" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
+              Tentang Kami
+            </NavLink>
+            <NavLink to="/contact" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
+              Kontak
             </NavLink>
             <NavLink to="/orders" className={({ isActive }) => (isActive ? 'text-[var(--maroon)] font-bold' : 'hover:text-[var(--maroon)]')}>
               Cek Pesanan
@@ -105,7 +118,7 @@ export function StorefrontLayout() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/cart"
-              className="m3-pill bg-[var(--yellow)] text-[var(--espresso)] shadow-sm hover:bg-[var(--yellow-bright)] !py-2.5 !px-4 sm:!px-5"
+              className="m3-pill bg-[var(--yellow)] !text-[var(--espresso)] shadow-sm hover:bg-[var(--yellow-bright)] !py-2.5 !px-4 sm:!px-5"
             >
               <MaterialIcon name="shopping_bag" />
               <span className="hidden sm:inline">Pesan Online</span>
@@ -123,6 +136,7 @@ export function StorefrontLayout() {
         <Outlet />
       </main>
 
+      {/* Cherish 21 Maroon-Grid Footer (Tetap Dipertahankan) */}
       <footer className="cherish-maroon-grid text-[var(--ivory)] mt-14">
         <div className="max-w-[1220px] mx-auto px-6 py-10 grid sm:grid-cols-3 gap-8 items-center">
           <div>
@@ -134,9 +148,10 @@ export function StorefrontLayout() {
           </div>
           <div className="flex flex-wrap gap-5 text-xs font-semibold">
             <Link to="/menu" className="hover:text-[var(--yellow)]">Menu</Link>
-            <Link to="/promo" className="hover:text-[var(--yellow)]">Hampers</Link>
-            <Link to="/orders" className="hover:text-[var(--yellow)]">Lacak Pesanan</Link>
+            <Link to="/promo" className="hover:text-[var(--yellow)]">Promo &amp; Hampers</Link>
             <Link to="/about" className="hover:text-[var(--yellow)]">Tentang Kami</Link>
+            <Link to="/contact" className="hover:text-[var(--yellow)]">Kontak</Link>
+            <Link to="/orders" className="hover:text-[var(--yellow)]">Lacak Pesanan</Link>
           </div>
           <div className="sm:text-right text-xs text-[var(--ivory)]/80">
             © 2026 Cherish 21 Bakery Surabaya

@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ivory: #FFFDF8;
+    --cream: #FAF3E3;
+    --cream-deep: #F3E6CE;
+    --maroon: #9B1B26;
+    --maroon-dark: #7A121C;
+    --maroon-soft: #FDF0F1;
+    --yellow: #FDE992;
+    --espresso: #2D1B19;
+    --slate: #6D5A57;
+  }
+  body {
+    width: 1440px;
+    height: 900px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--ivory);
+    color: var(--espresso);
+    -webkit-font-smoothing: antialiased;
+  }
+  .script-logo { font-family: 'Georgia', 'Times New Roman', serif; font-style: italic; font-weight: 700; letter-spacing: -0.02em; }
+  .maroon-grid {
+    background-color: var(--maroon);
+    background-image: linear-gradient(rgba(255, 253, 248, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 253, 248, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .scallop-bottom { position: relative; }
+  .scallop-bottom::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 15px;
+    background-image: radial-gradient(circle at 18px 0px, var(--ivory) 15px, transparent 15.5px);
+    background-size: 36px 15px; background-repeat: repeat-x; z-index: 5;
+  }
+  .m3-pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; border: none; }
+  .m3-card { background: var(--cream); border-radius: 22px; border: 1px solid rgba(155, 27, 38, 0.08); box-shadow: 0 5px 20px rgba(45, 27, 25, 0.06); }
+  .sticker-yellow { background: var(--yellow); color: var(--espresso); border-radius: 999px; padding: 5px 13px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 3px 10px rgba(45, 27, 25, 0.12); border: 2px solid #FFFDF8; }
+</style></head><body>
+  <div style="height:100%;display:flex;">
+    
+  <aside class="maroon-grid" style="width:248px;height:100%;padding:20px 14px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ivory);flex-shrink:0;">
+    <div>
+      <div style="background:var(--ivory);color:var(--maroon);padding:12px 14px;border-radius:18px;text-align:center;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+        <div class="script-logo" style="font-size:22px;line-height:1;">cherish 21</div>
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;margin-top:3px;">STAFF &amp; OWNER PORTAL</div>
+      </div>
+      <div style="text-align:center;margin-bottom:14px;"><span class="sticker-yellow" style="font-size:10px;padding:4px 10px;">🔒 Owner Cherish 21</span></div>
+      <nav style="display:flex;flex-direction:column;gap:5px;">
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:rgba(255,253,248,0.9);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 22q-.825 0-1.412-.587T2 20v-3q0-.425.288-.712T3 16h18q.425 0 .713.288T22 17v3q0 .825-.587 1.413T20 22zm1-7l1.35-5.4q.125-.5.538-.8T7.8 8.5h8.4q.5 0 .913.3t.537.8L19 15zm5-8V3q0-.425.288-.712T11 2h6q.425 0 .713.288T18 3v4q0 .425-.288.713T17 8h-6q-.425 0-.712-.288T10 7"/></svg> <span>Kasir POS</span></span>
+            
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:rgba(255,253,248,0.9);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19v-2h3V4.5q0-.625.438-1.062T7.5 3q.3 0 .563.113t.437.312L9.5 4.4l1-.975q.35-.35.813-.35t.812.35l1 .975l1-.975q.35-.35.813-.35t.812.35l1 .975l1-.975q.175-.2.438-.312T19.5 3q.625 0 1.063.438T21 4.5V19q0 .825-.587 1.413T19 21z"/></svg> <span>Manajemen Pesanan</span></span>
+            <span style="background:var(--maroon);color:#FFF;font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid #FFF;">3</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:rgba(255,253,248,0.9);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.2 18q-.85 0-1.45-.587T2.05 16l-.9-4.5q-.15-.725.263-1.362T2.55 9.3l3.1-.775L7 15.5V18zm4.8 0v-2.7l-1.375-7q-.1-.525.2-.962T8.65 6.8l3.35-.675l3.35.675q.525.1.825.538t.2.962l-1.375 7V18zm8 0v-2.5l1.35-6.975l3.1.775q.725.2 1.138.838t.262 1.362l-.9 4.5q-.15.825-.75 1.413T19.8 18z"/></svg> <span>Produksi & Dapur</span></span>
+            
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:rgba(255,253,248,0.9);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 20q-1.25 0-2.125-.875T3 17H1V6q0-.825.588-1.412T3 4h14v4h3l3 4v5h-2q0 1.25-.875 2.125T18 20t-2.125-.875T15 17H9q0 1.25-.875 2.125T6 20"/></svg> <span>Pengiriman</span></span>
+            
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:rgba(255,253,248,0.9);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V7.525q0-.425.15-.825t.45-.725l1.25-1.4q.275-.3.65-.437T6.3 4h11.4q.425 0 .8.138t.65.437l1.25 1.4q.3.325.45.725t.15.825V19q0 .825-.587 1.413T19 21zm4-8h6v-2H9z"/></svg> <span>Produk, Promo & Pelanggan</span></span>
+            
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;background:var(--yellow);color:var(--espresso);box-shadow:0 4px 10px rgba(0,0,0,0.18);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm3-4V10h2v7zm4 0V7h2v10zm4 0v-4h2v4z"/></svg> <span>Laporan Keuangan (Owner)</span></span>
+            
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:rgba(255,253,248,0.9);">
+            <span style="display:flex;align-items:center;gap:10px;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="m10.125 21l-.35-2.9q-.475-.175-.912-.45t-.813-.6l-2.675 1.125l-1.875-3.25l2.325-1.75q-.05-.275-.075-.55t-.025-.575t.025-.575t.075-.55L3.5 9.125l1.875-3.25L8.05 7q.375-.325.813-.587t.912-.463L10.125 3h3.75l.35 2.95q.475.2.9.463t.8.587l2.7-1.125l1.875 3.25l-2.35 1.75q.05.275.075.55t.025.575t-.025.575t-.075.55l2.35 1.75l-1.875 3.25l-2.7-1.125q-.375.325-.8.6t-.9.45L13.875 21z"/></svg> <span>Pengaturan Toko</span></span>
+            
+          </div>
+        
+      </nav>
+    </div>
+    <div style="background:rgba(255,253,248,0.14);border:1px solid rgba(255,253,248,0.25);padding:10px 12px;border-radius:14px;font-size:11px;display:flex;justify-content:space-between;align-items:center;">
+      <span>Status Toko</span>
+      <span style="background:#E3F3E6;color:#246A34;padding:2px 8px;border-radius:999px;font-weight:800;">Toko: Buka</span>
+    </div>
+  </aside>
+    <main style="flex:1;padding:24px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><h1 style="font-size:22px;font-weight:800;">Laporan Pemasukan, Pengeluaran &amp; Pengaturan (Owner)</h1><div style="font-size:12px;color:var(--slate);">Hanya dapat diakses oleh Owner Cherish 21</div></div>
+        <div style="display:flex;gap:8px;"><span class="sticker-yellow">📅 Nov 2026</span><span class="m3-pill" style="background:var(--maroon);color:#FFF;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 16l-5-5l1.4-1.45l2.6 2.6V4h2v8.15l2.6-2.6L17 11zm-6 4q-.825 0-1.412-.587T4 18v-3h2v3h12v-3h2v3q0 .825-.587 1.413T18 20z"/></svg> Export</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div class="m3-card" style="padding:16px;"><div style="font-size:11px;font-weight:700;color:var(--slate);">Total Pemasukan</div><div style="font-size:22px;font-weight:800;color:var(--maroon);margin-top:4px;">Rp 48.750.000</div></div>
+        <div class="m3-card" style="padding:16px;"><div style="font-size:11px;font-weight:700;color:var(--slate);">Total Pengeluaran</div><div style="font-size:11px;color:var(--slate);"></div><div style="font-size:22px;font-weight:800;margin-top:4px;">Rp 19.200.000</div></div>
+        <div style="background:var(--yellow);border-radius:22px;padding:16px;"><div style="font-size:11px;font-weight:700;">Laba Bersih (Profit)</div><div style="font-size:22px;font-weight:800;color:var(--maroon);margin-top:4px;">Rp 29.550.000</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;flex:1;">
+        <div class="m3-card" style="padding:18px;">
+          <div style="font-weight:800;font-size:14px;margin-bottom:10px;">Pemasukan vs Pengeluaran Harian</div>
+          <svg width="100%" height="140" viewBox="0 0 500 140">
+            
+              <rect x="20" y="10" width="20" height="110" rx="5" fill="#9B1B26"/>
+              <rect x="44" y="76" width="20" height="44" rx="5" fill="#FDE992"/>
+            
+              <rect x="88" y="30" width="20" height="90" rx="5" fill="#9B1B26"/>
+              <rect x="112" y="84" width="20" height="36" rx="5" fill="#FDE992"/>
+            
+              <rect x="156" y="-2" width="20" height="122" rx="5" fill="#9B1B26"/>
+              <rect x="180" y="71" width="20" height="49" rx="5" fill="#FDE992"/>
+            
+              <rect x="224" y="12" width="20" height="108" rx="5" fill="#9B1B26"/>
+              <rect x="248" y="77" width="20" height="43" rx="5" fill="#FDE992"/>
+            
+              <rect x="292" y="-10" width="20" height="130" rx="5" fill="#9B1B26"/>
+              <rect x="316" y="68" width="20" height="52" rx="5" fill="#FDE992"/>
+            
+              <rect x="360" y="-16" width="20" height="136" rx="5" fill="#9B1B26"/>
+              <rect x="384" y="66" width="20" height="54" rx="5" fill="#FDE992"/>
+            
+              <rect x="428" y="0" width="20" height="120" rx="5" fill="#9B1B26"/>
+              <rect x="452" y="72" width="20" height="48" rx="5" fill="#FDE992"/>
+            
+          </svg>
+        </div>
+        <div class="m3-card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-weight:800;font-size:14px;">Pengaturan Toko &amp; Akses</div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;background:var(--ivory);padding:8px 12px;border-radius:10px;"><span>PIN Admin / Kasir</span><strong>1234</strong></div>
+            <div style="display:flex;justify-content:space-between;background:var(--ivory);padding:8px 12px;border-radius:10px;"><span>PIN Owner</span><strong>2121</strong></div>
+            <div style="display:flex;justify-content:space-between;background:var(--ivory);padding:8px 12px;border-radius:10px;"><span>Printer Thermal 58/80mm</span><strong style="color:#246A34;">Aktif ✓</strong></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body></html>

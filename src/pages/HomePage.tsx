@@ -30,7 +30,7 @@ export function HomePage() {
             <div className="flex flex-wrap gap-3.5">
               <Link
                 to="/menu"
-                className="m3-pill bg-[var(--yellow)] text-[var(--espresso)] px-7 py-3.5 text-base shadow-md hover:bg-[var(--yellow-bright)]"
+                className="m3-pill bg-[var(--yellow)] !text-[var(--espresso)] px-7 py-3.5 text-base shadow-md hover:bg-[var(--yellow-bright)]"
               >
                 <MaterialIcon name="shopping_bag" />
                 Pesan Sekarang

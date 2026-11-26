@@ -12,7 +12,11 @@ import { ProductDetailPage } from './pages/ProductDetailPage'
 import { StaffFinancePage } from './pages/StaffFinancePage'
 import { StaffKitchenPage } from './pages/StaffKitchenPage'
 import { StaffLoginPage } from './pages/StaffLoginPage'
+import { StaffMasterPage } from './pages/StaffMasterPage'
+import { StaffOnlineOrdersPage } from './pages/StaffOnlineOrdersPage'
 import { StaffPortalLayout } from './pages/StaffPortalLayout'
+import { StaffSettingsPage } from './pages/StaffSettingsPage'
+import { StaffShippingPage } from './pages/StaffShippingPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -48,8 +52,12 @@ function App() {
             <Route path="staff" element={<StaffPortalLayout />}>
               <Route index element={<Navigate to="/staff/kasir" replace />} />
               <Route path="kasir" element={<KasirPosPage />} />
+              <Route path="pesanan" element={<StaffOnlineOrdersPage />} />
               <Route path="dapur" element={<StaffKitchenPage />} />
+              <Route path="pengiriman" element={<StaffShippingPage />} />
+              <Route path="master" element={<StaffMasterPage />} />
               <Route path="keuangan" element={<StaffFinancePage />} />
+              <Route path="pengaturan" element={<StaffSettingsPage />} />
             </Route>
 
             <Route path="admin/*" element={<Navigate to="/staff/login" replace />} />

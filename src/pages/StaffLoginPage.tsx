@@ -10,7 +10,7 @@ export function StaffLoginPage() {
   const navigate = useNavigate()
 
   if (staff) {
-    return <Navigate to={staff.role === 'dapur' ? '/staff/dapur' : '/staff/kasir'} replace />
+    return <Navigate to="/staff/kasir" replace />
   }
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -70,7 +70,7 @@ export function StaffLoginPage() {
         </form>
 
         <div className="mt-6 pt-4 border-t border-[var(--maroon)]/10 text-[11px] text-[var(--slate)] text-center">
-          Demo PIN: Kasir <strong>1234</strong> • Dapur <strong>2222</strong> • Owner <strong>2121</strong>
+          Demo PIN: Admin / Kasir <strong>1234</strong> • Owner <strong>2121</strong>
         </div>
       </div>
     </div>
